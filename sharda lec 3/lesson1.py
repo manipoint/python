@@ -1,0 +1,7 @@
+print('My Self')
+print('Assalomu alykum')
+print('I am a girl')
+print('my name is Aiza' )
+print('i am 8 years old')
+print('i live in chishtian')
+print('my school name is TKS')

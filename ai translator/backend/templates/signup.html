@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Signup</title>
+    <script src="https://unpkg.com/@tailwindcss/browser@4"></script>
+</head>
+<style>
+    @keyframes rotate {
+        from {
+            transform: rotate(0deg);
+        }
+
+        to {
+            transform: rotate(360deg);
+        }
+    }
+
+
+    @-webkit-keyframes rotate {
+        from {}
+    }
+</style>
+
+<body class="bg-gry-100 font-sans-antialiased flex flex-col min-h-screen">
+    <nav class="bg-purple-400 p-6 text-white flex justify-between">
+        <!-- Navigation bar -->
+        <div class="text-3xl font-bold">AI Translator</div>
+        <!-- Title of the translator -->
+        <div>
+            <a href="login" class="hover:underline text-white ">Login</a>
+            <!-- Link to the login page -->
+            <a href="signup" class="hover:underline text-white ">Signup</a>
+            <!-- Link to the signup page -->
+        </div>
+    </nav>
+    <div class="flex items-center justify-center h-screen">
+        <!-- Container for the signup form -->
+        <div class="bg-white p-8 shadow-md rounded-lg max-w-md w-full">
+            <!-- Signup form container -->
+            <form class="space-y-4" action="" method="POST">
+                <!-- Signup form -->
+                {% csrf_token %}
+                <!-- CSRF token for security -->
+                {% if error_message %}
+                <!-- Check if there is an error message -->
+                <div align="center" style="color:red ;">
+                    <!-- Display the error message -->
+                    <h2>
+                        {{error_message}}
+                        <!-- Display the error message -->
+                    </h2>
+                </div>
+                {% endif %}
+                <!-- End of error message display -->
+                <h2 class="text-xl font-semibold mb-4 text-center">Signup </h2>
+                <!-- Signup form title -->
+                <div>
+                    <label for="username" class="block text-sm font-medium text-gray-700">User Name</label>
+                    <!-- Label for the username field -->
+                    <input type="text" id="username" name="username" placeholder="Enter your username"
+                        class="mt-1 p-2 w-full border border-purple-300 rounded-lg">
+                    <!-- Input field for the username -->
+                </div>
+                <div>
+                    <label for="email" class="block text-sm font-medium text-gray-700">Email</label>
+                    <!-- Label for the email field -->
+                    <input type="email" id="email" name="email" placeholder="Enter your email"
+                        class="mt-1 p-2 w-full border border-purple-300 rounded-lg">
+                    <!-- Input field for the email -->
+                </div>
+                <div>
+                    <label for="password" class="block text-sm font-medium text-gray-700">Password</label>
+                    <!-- Label for the password field -->
+                    <input type="password" id="password" name="password" placeholder="Enter your password"
+                        class="mt-1 p-2 w-full border border-purple-300 rounded-lg">
+                    <!-- Input field for the password -->
+                </div>
+                <div>
+                    <label for="password" class="block text-sm font-medium text-gray-700">Confirm Password</label>
+                    <!-- Label for the confirm password field -->
+                    <input type="password" id="confirm-password" name="confirm-password"
+                        placeholder="Re Enter your password" class="mt-1 p-2 w-full border border-purple-300 rounded-lg">
+                    <!-- Input field for the confirm password -->
+                </div>
+                <br>
+                <button type="submit"
+                    class="w-full bg-purple-400 text-white p-2 rounded-lg hover:bg-purple-600">Signup</button>
+                <!-- Signup button -->
+            </form>
+        </div>
+    </div>
+    <footer class=" text-black text-center mb-4">
+        <!-- Footer section -->
+        Powered by <a href="https://www.youtube.com/@imranlatif1705" target="_blank"
+            class="hover:underline text-purple-700 font-semibold">Imran Latif</a>
+        <!-- Footer text with a link -->
+    </footer>
+
+    <script>
+
+    </script>
+</body>
+
+</html>
