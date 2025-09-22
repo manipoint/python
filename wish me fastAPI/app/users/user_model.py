@@ -13,8 +13,3 @@ class UserResponse(BaseModel):
     dob: date | None = None
     created_at: datetime | None = None
     updated_at: datetime | None = None
-
-class PasswordUpdateRequest(BaseModel):
-       current_password: str
-       new_password: str
-       confirm_password: str

@@ -2,10 +2,14 @@ from logging.config import fileConfig
 import os
 import sys
 from pathlib import Path
-
 from alembic import context
 from sqlalchemy import engine_from_config, pool
+from app.database.core import Base 
+from app.entitis import users
+from app.entitis import refresh_tokens,user_relationships,wish_me_enums,contact,invitation,call_session,event
 
+
+target_metadata = Base.metadata
 # --- Alembic Config ---
 config = context.config
 
@@ -45,10 +49,7 @@ config.set_main_option("sqlalchemy.url", db_url)
 # Add repo root to sys.path so the import below works no matter where Alembic runs from.
 sys.path.append(str(ROOT_DIR))
 
-from app.database.core import Base 
-from app.entitis import users
-from app.entitis import refresh_tokens
-target_metadata = Base.metadata
+
 
 # -------- migration runners --------
 def run_migrations_offline() -> None:

@@ -7,6 +7,8 @@ from fastapi.responses import Response
 
 from app.entitis.users import Users
 from . import services, model
+from app.users import services as user_services
+
 from ..database.core import DbSession
 from ..rate_limiting import limiter
 
@@ -63,3 +65,13 @@ def logout_all(
 ):
     services.revoke_all_refresh_tokens(db, current_user.user_id)
     return Response(status_code=status.HTTP_204_NO_CONTENT)
+
+
+@router.put("/reset-password", status_code=status.HTTP_200_OK)
+def reset_password(
+    password_change: model.PasswordUpdateRequest,
+    current_user: Annotated[Users, Depends(services.get_current_user)],
+    db: DbSession,
+):
+    user_services.update_user_password(current_user.user_id, password_change, db)
+    return Response(status_code=status.HTTP_200_OK)

@@ -3,7 +3,6 @@ from datetime import datetime, timedelta, timezone
 from uuid import UUID
 from typing import Annotated, Tuple
 from fastapi import Depends, HTTPException, status
-from passlib.context import CryptContext
 import jwt
 from jwt import InvalidTokenError
 from sqlalchemy.orm import Session
@@ -17,6 +16,7 @@ from ..database.core import get_db
 import logging
 from dotenv import load_dotenv
 import os, secrets, hashlib, uuid as uuidlib
+from .security import get_password_hash, verify_password
 
 load_dotenv()
 
@@ -28,13 +28,6 @@ AUDIENCE = os.getenv("JWT_AUD", "wishme")
 ISSUER   = os.getenv("JWT_ISS", "wishme-api")
 
 oauth2_bearer = OAuth2PasswordBearer(tokenUrl="auth/token")
-bcrypt_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
-
-def verify_password(plain_password: str, hashed_password: str) -> bool:
-    return bcrypt_context.verify(plain_password, hashed_password)
-
-def get_password_hash(password: str) -> str:
-    return bcrypt_context.hash(password)
 
 def authenticate_user(email: str, password: str, db: Session) -> Users | bool:
     user = db.query(Users).filter(Users.email == email).first()

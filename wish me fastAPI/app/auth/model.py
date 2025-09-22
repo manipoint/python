@@ -64,3 +64,7 @@ class TokenPair(Token):
 
 class RefreshRequest(BaseModel):    
     refresh_token: str
+class PasswordUpdateRequest(BaseModel):
+       current_password: str
+       new_password: str
+       confirm_password: str

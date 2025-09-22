@@ -1,0 +1,14 @@
+"""Password hashing utilities shared across auth and user modules."""
+
+from passlib.context import CryptContext
+
+
+_bcrypt_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
+
+
+def verify_password(plain_password: str, hashed_password: str) -> bool:
+    return _bcrypt_context.verify(plain_password, hashed_password)
+
+
+def get_password_hash(password: str) -> str:
+    return _bcrypt_context.hash(password)
